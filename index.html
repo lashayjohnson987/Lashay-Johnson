@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lashay Johnson | IT Tech Support Portfolio</title>
+  <style>
+    /* CSS Variables for Easy Customization */
+    :root {
+      --primary: #4F46E5;
+      --primary-hover: #4338CA;
+      --bg: #0F172A;
+      --surface: #1E293B;
+      --text: #F8FAFC;
+      --text-muted: #94A3B8;
+      --radius: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* Navigation */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-weight: 700;
+      font-size: 1.5rem;
+      color: var(--primary);
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    nav a {
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    nav a:hover {
+      color: var(--text);
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 6rem 1rem 4rem;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      padding: 0.75rem 1.5rem;
+      border: none;
+      border-radius: var(--radius);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background-color 0.2s, transform 0.1s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn:hover {
+      background-color: var(--primary-hover);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    /* Features Section */
+    .features {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .card {
+      background-color: var(--surface);
+      padding: 2rem;
+      border-radius: var(--radius);
+      border: 1px solid #334155;
+    }
+
+    .card h3 {
+      margin-bottom: 0.5rem;
+      color: var(--primary);
+    }
+
+    .card p {
+      color: var(--text-muted);
+    }
+
+    /* Interactive Output */
+    .toast {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      background-color: var(--primary);
+      color: white;
+      padding: 1rem 1.5rem;
+      border-radius: var(--radius);
+      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.3s ease;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Skills Badges */
+    .skills-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .skill-badge {
+      background: #1E293B;
+      color: #F8FAFC;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      border: 1px solid #334155;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      color: var(--text-muted);
+      border-top: 1px solid #334155;
+      margin-top: 4rem;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Lashay Johnson</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#features">Services</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <h1>IT Support Specialist</h1>
+      <p>Providing reliable technical troubleshooting, system administration, and end-user support.</p>
+      <a href="#contact" class="btn" id="cta-btn">Get in Touch</a>
+    </section>
+
+    <!-- About Me Section -->
+    <section id="about" style="padding: 4rem 1rem; max-width: 800px; margin: 0 auto; text-align: center;">
+      <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #4F46E5;">About Lashay Johnson</h2>
+      <p style="color: #94A3B8; font-size: 1.1rem; margin-bottom: 1.5rem; line-height: 1.7;">
+        Welcome to my portfolio! I am an entry-level IT Tech Support professional dedicated to delivering reliable end-user support, troubleshooting hardware and software issues, and maintaining seamless IT systems. With hands-on experience in system administration, network fundamentals, and customer service, I focus on resolving technical challenges efficiently while ensuring a positive user experience.
+      </p>
+      
+      <!-- IT Skills Grid -->
+      <div class="skills-container">
+        <span class="skill-badge">Hardware & Software Troubleshooting</span>
+        <span class="skill-badge">Network Fundamentals (TCP/IP, DNS)</span>
+        <span class="skill-badge">Windows & macOS Administration</span>
+        <span class="skill-badge">Ticketing Systems & Helpdesk</span>
+        <span class="skill-badge">Customer Communication & Service</span>
+      </div>
+    </section>
+
+    <!-- Core Areas Section -->
+    <section id="features" class="features">
+      <div class="card">
+        <h3>⚡ Technical Support</h3>
+        <p>Diagnosing and resolving hardware, software, and OS issues across desktop and mobile devices.</p>
+      </div>
+      <div class="card">
+        <h3>🌐 Networking & Security</h3>
+        <p>Configuring basic local networks, handling IP configurations, and maintaining system security best practices.</p>
+      </div>
+      <div class="card">
+        <h3>🤝 Customer Centric</h3>
+        <p>Clear technical communication, user orientation, and prompt resolution of support tickets.</p>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" style="padding: 3rem 1rem; text-align: center; border-top: 1px solid #334155; max-width: 800px; margin: 0 auto;">
+      <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #4F46E5;">Get in Touch</h2>
+      <p style="color: #94A3B8; font-size: 1.1rem; margin-bottom: 1rem;">
+        Have a question or want to collaborate? Feel free to reach out!
+      </p>
+      <a href="mailto:lashayjohnson987@gmail.com" class="btn">Send an Email</a>
+    </section>
+  </main>
+
+  <div id="toast" class="toast">Thank you for visiting!</div>
+
+  <footer>
+    <p>&copy; 2026 Lashay Johnson. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Simple notification script
+    const ctaBtn = document.getElementById('cta-btn');
+    const toast = document.getElementById('toast');
+
+    if (ctaBtn) {
+      ctaBtn.addEventListener('click', () => {
+        toast.classList.add('show');
+        setTimeout(() => {
+          toast.classList.remove('show');
+        }, 3000);
+      });
+    }
+  </script>
+
+</body>
+</html>
