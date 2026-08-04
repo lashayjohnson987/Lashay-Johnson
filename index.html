@@ -1,268 +1,314 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lashay Johnson | IT Tech Support Portfolio</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lashay Johnson | IT Support Specialist</title>
+  
+  <!-- Modern Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
-    /* CSS Variables for Easy Customization */
     :root {
+      --bg: #0B0F17;
+      --card-bg: rgba(20, 27, 41, 0.75);
+      --card-border: rgba(16, 185, 129, 0.2);
       --primary: #10B981;
-    --primary-hover: #059669;
-      --bg: #121212;
-      --surface: #1E293B;
-      --text: #F8FAFC;
+      --primary-hover: #059669;
+      --text: #F1F5F9;
       --text-muted: #94A3B8;
-      --radius: 8px;
+      --radius: 12px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 90% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 40%);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding: 2rem 1rem;
     }
 
-  body {
-  background-color: #121212;
-  color: var(--text);
-  line-height: 1.6;
-}
-
-    /* Navigation */
-    nav {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 1.5rem 2rem;
-      max-width: 1200px;
+    .container {
+      max-width: 900px;
       margin: 0 auto;
     }
 
-    .logo {
-      font-weight: 700;
-      font-size: 1.5rem;
-      color: var(--primary);
+    /* Header Nav */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 3rem;
     }
 
-    nav ul {
-      display: flex;
-      list-style: none;
-      gap: 2rem;
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      letter-spacing: -0.5px;
     }
+
+    .logo span { color: var(--primary); }
 
     nav a {
       color: var(--text-muted);
       text-decoration: none;
+      margin-left: 1.5rem;
+      font-weight: 500;
+      font-size: 0.95rem;
       transition: color 0.2s;
     }
 
-    nav a:hover {
-      color: var(--text);
-    }
+    nav a:hover { color: var(--primary); }
 
     /* Hero Section */
     .hero {
-      text-align: center;
-      padding: 6rem 1rem 4rem;
-      max-width: 800px;
-      margin: 0 auto;
+      margin-bottom: 4rem;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.3);
+      color: var(--primary);
+      padding: 0.35rem 0.85rem;
+      border-radius: 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 1.25rem;
     }
 
     .hero h1 {
-      font-size: 3rem;
-      margin-bottom: 1rem;
+      font-size: 2.75rem;
+      font-weight: 700;
       line-height: 1.2;
+      margin-bottom: 1rem;
+      letter-spacing: -1px;
     }
 
     .hero p {
-      font-size: 1.25rem;
+      font-size: 1.15rem;
       color: var(--text-muted);
-      margin-bottom: 2rem;
+      max-width: 650px;
+      margin-bottom: 1.75rem;
+    }
+
+    /* Buttons */
+    .btn-group {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
     }
 
     .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background-color: var(--primary);
-      color: white;
-      padding: 0.75rem 1.5rem;
-      border: none;
-      border-radius: var(--radius);
+      color: #06100c;
       font-weight: 600;
-      cursor: pointer;
-      font-size: 1rem;
-      transition: background-color 0.2s, transform 0.1s;
+      padding: 0.75rem 1.5rem;
+      border-radius: var(--radius);
       text-decoration: none;
-      display: inline-block;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.25);
     }
 
     .btn:hover {
       background-color: var(--primary-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
     }
 
-    .btn:active {
-      transform: scale(0.98);
+    .btn-secondary {
+      background-color: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      box-shadow: none;
     }
 
-    /* Features Section */
-    .features {
-      max-width: 1200px;
-      margin: 4rem auto;
-      padding: 0 1rem;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 2rem;
+    .btn-secondary:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: none;
     }
 
-    .card {
-      background-color: var(--surface);
-      padding: 2rem;
-      border-radius: var(--radius);
-      border: 1px solid #334155;
-    }
-
-    .card h3 {
-      margin-bottom: 0.5rem;
-      color: var(--primary);
-    }
-
-    .card p {
-      color: var(--text-muted);
-    }
-
-    /* Interactive Output */
-    .toast {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      background-color: var(--primary);
-      color: white;
-      padding: 1rem 1.5rem;
-      border-radius: var(--radius);
-      box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
-      opacity: 0;
-      transform: translateY(20px);
-      transition: all 0.3s ease;
+    .btn-disabled {
+      opacity: 0.5;
       pointer-events: none;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Skills Badges */
-    .skills-container {
+    /* Grid Sections */
+    .section-title {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
       display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.75rem;
-      margin-top: 1.5rem;
+      align-items: center;
+      gap: 0.5rem;
     }
 
-    .skill-badge {
-      background: #1E293B;
-      color: #F8FAFC;
-      padding: 0.5rem 1rem;
-      border-radius: 20px;
-      font-size: 0.9rem;
-      border: 1px solid #334155;
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 4rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .card-icon {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .card p {
+      font-size: 0.925rem;
+      color: var(--text-muted);
+    }
+
+    /* Videos Container */
+    .video-card {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      margin-bottom: 4rem;
+    }
+
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%; border: 0;
     }
 
     /* Footer */
     footer {
       text-align: center;
-      padding: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       color: var(--text-muted);
-      border-top: 1px solid #334155;
-      margin-top: 4rem;
+      font-size: 0.875rem;
     }
   </style>
 </head>
 <body>
 
-  <nav>
-    <div class="logo">Lashay Johnson</div>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#features">Services</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+  <div class="container">
+    
+    <!-- Top Nav -->
+    <header>
+      <a href="#" class="logo">Lashay<span>.tech</span></a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#services">Services</a>
+        <a href="#videos">Videos</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
 
-  <main>
     <!-- Hero Section -->
-    <section class="hero">
-      <h1>IT Support Specialist</h1>
-      <p>Providing reliable technical troubleshooting, system administration, and end-user support.</p>
-      <a href="#contact" class="btn" id="cta-btn">Get in Touch</a>
-    </section>
-
-    <!-- About Me Section -->
-    <section id="about" style="padding: 4rem 1rem; max-width: 800px; margin: 0 auto; text-align: center;">
-      <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #4F46E5;">About Lashay Johnson</h2>
-      <p style="color: #94A3B8; font-size: 1.1rem; margin-bottom: 1.5rem; line-height: 1.7;">
-        Welcome to my portfolio! I am an entry-level IT Tech Support professional dedicated to delivering reliable end-user support, troubleshooting hardware and software issues, and maintaining seamless IT systems. With hands-on experience in system administration, network fundamentals, and customer service, I focus on resolving technical challenges efficiently while ensuring a positive user experience.
-      </p>
+    <section class="hero" id="about">
+      <div class="badge">
+        <span>🟢</span> Available for IT Support Roles
+      </div>
+      <h1>IT Tech Support & System Administration</h1>
+      <p>I deliver reliable end-user support, troubleshoot hardware/software systems, and maintain secure technical infrastructure with a focus on seamless user experience.</p>
       
-      <!-- IT Skills Grid -->
-      <div class="skills-container">
-        <span class="skill-badge">Hardware & Software Troubleshooting</span>
-        <span class="skill-badge">Network Fundamentals (TCP/IP, DNS)</span>
-        <span class="skill-badge">Windows & macOS Administration</span>
-        <span class="skill-badge">Ticketing Systems & Helpdesk</span>
-        <span class="skill-badge">Customer Communication & Service</span>
+      <div class="btn-group">
+        <a href="#contact" class="btn">Get in Touch</a>
+        <a href="https://www.linkedin.com/in/lashay-johnson" target="_blank" class="btn btn-secondary">LinkedIn Profile</a>
       </div>
     </section>
 
-    <!-- Core Areas Section -->
-    <section id="features" class="features">
+    <!-- Services / Core Areas -->
+    <h2 class="section-title" id="services">Core Specializations</h2>
+    <div class="grid">
       <div class="card">
-        <h3>⚡ Technical Support</h3>
-        <p>Diagnosing and resolving hardware, software, and OS issues across desktop and mobile devices.</p>
+        <div class="card-icon">⚡</div>
+        <h3>Technical Support</h3>
+        <p>Diagnosing hardware failures, OS issues, and software glitches across desktop and mobile devices.</p>
       </div>
+      
       <div class="card">
-        <h3>🌐 Networking & Security</h3>
-        <p>Configuring basic local networks, handling IP configurations, and maintaining system security best practices.</p>
+        <div class="card-icon">🌐</div>
+        <h3>Networking & Security</h3>
+        <p>Configuring local networks (TCP/IP, DNS), managing IP assignments, and applying security best practices.</p>
       </div>
-      <div class="card">
-        <h3>🤝 Customer Centric</h3>
-        <p>Clear technical communication, user orientation, and prompt resolution of support tickets.</p>
-      </div>
-    </section>
 
-<!-- Contact Section -->
-<section id="contact" style="padding: 3rem 1rem; text-align: center; border-top: 1px solid #334155; max-width: 800px; margin: 0 auto;">
-  <h2 style="font-size: 2rem; margin-bottom: 1rem; color: #4F46E5;">Get in Touch</h2>
-  <p style="color: #94A3B8; font-size: 1.1rem; margin-bottom: 1.5rem;">Have a question or want to collaborate? Connect with me below!</p>
-  
-  <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
-    <a href="mailto:lashayjohnson987@gmail.com" class="btn">Send an Email</a>
-    <a href="https://www.linkedin.com/in/lashay-johnson" target="_blank" class="btn" style="background-color: #0077b5;">LinkedIn Profile</a>
-    <a href="#" class="btn" style="background-color: #475569; pointer-events: none; opacity: 0.6;">Resume (Coming Soon)</a>
+      <div class="card">
+        <div class="card-icon">🤝</div>
+        <h3>Customer-Centric Desk</h3>
+        <p>Clear communication, effective ticketing workflow, and user-focused problem resolution.</p>
+      </div>
+    </div>
+
+    <!-- Class Videos Section -->
+    <h2 class="section-title" id="videos">Class Lab Demos</h2>
+    <div class="video-card">
+      <div class="video-wrapper">
+        <!-- Replace YOUR_YOUTUBE_VIDEO_ID with your video ID or embed URL -->
+        <iframe src="https://www.youtube.com/embed/YOUR_YOUTUBE_VIDEO_ID" allowfullscreen></iframe>
+      </div>
+    </div>
+
+    <!-- Contact Section -->
+    <h2 class="section-title" id="contact">Connect With Me</h2>
+    <div class="card" style="text-align: center; padding: 2.5rem 1.5rem; margin-bottom: 4rem;">
+      <h3 style="font-size: 1.35rem; margin-bottom: 0.5rem;">Let's work together!</h3>
+      <p style="margin-bottom: 1.5rem;">Have a question, opportunity, or project? Feel free to reach out.</p>
+      <div class="btn-group" style="justify-content: center;">
+        <a href="mailto:your-email@example.com" class="btn">Send an Email</a>
+        <a href="https://www.linkedin.com/in/lashay-johnson" target="_blank" class="btn btn-secondary">LinkedIn</a>
+        <a href="#" class="btn btn-secondary btn-disabled">Resume (Coming Soon)</a>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <p>© 2026 Lashay Johnson. All rights reserved.</p>
+    </footer>
+
   </div>
-</section>
-  </main>
-
-  <div id="toast" class="toast">Thank you for visiting!</div>
-
-  <footer>
-    <p>&copy; 2026 Lashay Johnson. All rights reserved.</p>
-  </footer>
-
-  <script>
-    // Simple notification script
-    const ctaBtn = document.getElementById('cta-btn');
-    const toast = document.getElementById('toast');
-
-    if (ctaBtn) {
-      ctaBtn.addEventListener('click', () => {
-        toast.classList.add('show');
-        setTimeout(() => {
-          toast.classList.remove('show');
-        }, 3000);
-      });
-    }
-  </script>
 
 </body>
 </html>
